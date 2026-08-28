@@ -1,0 +1,11 @@
+{
+  "name": "rafee-portfolio-api",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test"
+  }
+}

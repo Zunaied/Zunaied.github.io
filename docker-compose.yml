@@ -1,0 +1,79 @@
+name: rafee-portfolio
+
+services:
+  # Server-side Medium RSS reader for the "Latest stories" section.
+  api:
+    build: ./server
+    image: rafee-portfolio-api
+    container_name: rafee-api
+    restart: unless-stopped
+    environment:
+      PORT: 3001
+      MEDIUM_USER: zunaiedrafee
+      CACHE_TTL_MS: 900000
+    expose:
+      - '3001'
+    networks: [portfolio]
+
+  # Production build served by nginx, with /api proxied to the api service.
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: rafee-portfolio-web
+    container_name: rafee-web
+    restart: unless-stopped
+    depends_on: [api]
+    ports:
+      - '${WEB_PORT:-8081}:80'
+    networks: [portfolio]
+
+  # Public URL over a Cloudflare quick tunnel. No account or domain needed;
+  # the https://*.trycloudflare.com address is printed in this container's logs.
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    container_name: rafee-tunnel
+    restart: unless-stopped
+    depends_on: [web]
+    command: tunnel --no-autoupdate --url http://web:80
+    networks: [portfolio]
+
+  # Live-reload dev server. Enable with: docker compose --profile dev up
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    image: rafee-portfolio-dev
+    container_name: rafee-dev
+    profiles: [dev]
+    restart: unless-stopped
+    depends_on: [api]
+    environment:
+      API_URL: http://api:3001
+      HMR_CLIENT_PORT: ${HMR_CLIENT_PORT:-}
+      HMR_PROTOCOL: ${HMR_PROTOCOL:-ws}
+    volumes:
+      - ./src:/app/src
+      - ./public:/app/public
+      - ./index.html:/app/index.html
+      - ./vite.config.js:/app/vite.config.js
+      - ./tailwind.config.js:/app/tailwind.config.js
+      - ./postcss.config.js:/app/postcss.config.js
+      - /app/node_modules
+    ports:
+      - '${DEV_PORT:-5173}:5173'
+    networks: [portfolio]
+
+  # Public URL for the dev server instead of the built site.
+  tunnel-dev:
+    image: cloudflare/cloudflared:latest
+    container_name: rafee-tunnel-dev
+    profiles: [dev]
+    restart: unless-stopped
+    depends_on: [dev]
+    command: tunnel --no-autoupdate --url http://dev:5173
+    networks: [portfolio]
+
+networks:
+  portfolio:
+    driver: bridge
