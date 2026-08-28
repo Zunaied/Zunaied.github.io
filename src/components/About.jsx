@@ -39,7 +39,7 @@ export default function About() {
           >
             Engineering the
             <br />
-            <span style={{ color: '#B4FBFF', opacity: 0.7 }}>cloud and DevOps</span>
+            <span style={{ color: '#B4FBFF', opacity: 0.7 }}>Cloud and DevOps</span>
           </h2>
 
           <div className="grid grid-cols-3 gap-2 md:gap-4 w-full md:w-auto md:max-w-[30rem] md:flex-shrink-0">
