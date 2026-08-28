@@ -103,9 +103,6 @@ export default function Projects() {
           <br />
           <span style={{ color: '#B4FBFF', opacity: 0.7 }}>work.</span>
         </h2>
-        <p className="mt-6 text-sm opacity-40 font-light">
-          Click any card to view the repository on GitHub.
-        </p>
       </div>
 
       <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-4">
