@@ -23,8 +23,9 @@ export default function About() {
           About
         </p>
 
-        {/* Headline and stats share a row, top-aligned; stats hold the right edge. */}
-        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-10 md:gap-16">
+        {/* Headline and stats share a row, top-aligned. justify-start keeps the gap
+            fixed — justify-between stretched it to ~365px on a 1920px screen. */}
+        <div className="flex flex-col md:flex-row md:items-start gap-6 md:gap-10">
           <h2
             id="about-heading"
             style={{
