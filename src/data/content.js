@@ -1,3 +1,5 @@
+import { PERSON } from './profile.js';
+
 export const NAV_LINKS = [
   { label: 'About', href: '#about' },
   { label: 'Experience', href: '#experience' },
@@ -6,18 +8,21 @@ export const NAV_LINKS = [
   { label: 'Contact', href: '#contact' },
 ];
 
+// Identity lives in profile.js so the build-time SEO plugin can read the same
+// facts under bare Node; only the base-path-aware asset URLs are added here.
 export const PROFILE = {
-  firstName: 'Rafee Zunaied',
-  lastName: 'Tanna',
-  tagline: 'Associate DevOps Engineer · AWS Certified · Cloud and AI Enthusiast',
-  location: 'Dhaka, Bangladesh',
-  email: 'zunaiedrafee@gmail.com',
-  phone: '+8801640882862',
-  github: 'https://github.com/Zunaied',
-  linkedin: 'https://linkedin.com/in/rafee-zunaied-tanna',
-  medium: 'https://medium.com/@zunaiedrafee',
-  photo: `${import.meta.env.BASE_URL}profile.jpeg`,
-  resume: `${import.meta.env.BASE_URL}Rafee-Zunaied-Tanna-Resume.pdf`,
+  firstName: PERSON.firstName,
+  lastName: PERSON.lastName,
+  jobTitle: PERSON.jobTitle,
+  tagline: PERSON.tagline,
+  location: `${PERSON.location.city}, ${PERSON.location.country}`,
+  email: PERSON.email,
+  phone: PERSON.phone,
+  github: PERSON.github,
+  linkedin: PERSON.linkedin,
+  medium: PERSON.medium,
+  photo: `${import.meta.env.BASE_URL}${PERSON.photoFile}`,
+  resume: `${import.meta.env.BASE_URL}${PERSON.resumeFile}`,
 };
 
 export const ABOUT = {

@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "vite build",
+    "build": "vite build && npm run build:ssr && node scripts/prerender.mjs",
+    "build:ssr": "vite build --ssr src/entry-server.jsx --outDir dist-ssr --emptyOutDir",
     "preview": "vite preview --host 0.0.0.0",
     "prebuild": "node scripts/fetch-posts.mjs",
     "fetch:posts": "node scripts/fetch-posts.mjs"

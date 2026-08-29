@@ -7,18 +7,34 @@
     <link rel="apple-touch-icon" href="%BASE_URL%favicon.svg" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-    <meta name="apple-mobile-web-app-title" content="Prismatic Portfolio" />
-    <meta
-      name="description"
-      content="Rafee Zunaied Tanna — Associate DevOps Engineer, AWS Certified Solutions Architect, Cloud and AI Enthusiast. Cloud, DevOps and ML infrastructure in Dhaka, Bangladesh."
-    />
-    <title>Rafee Zunaied Tanna — Associate DevOps Engineer · Cloud and AI Enthusiast</title>
+    <meta name="apple-mobile-web-app-title" content="Rafee Zunaied Tanna" />
+
+    <!--
+      Title, description, canonical, Open Graph, Twitter card and the schema.org
+      graph are injected by the `portfolio-seo` plugin in vite.config.js, which
+      builds them from src/data/profile.js. Edit the facts there, not here.
+    -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;1,300&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
+
+    <!--
+      The page is prerendered, so its text is in the HTML before React boots.
+      Sections start at opacity-0 and are revealed by IntersectionObserver; with
+      JS off that would leave a blank page, so reveal them up front instead.
+    -->
+    <noscript>
+      <style>
+        main [class*='opacity-0'] {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>
   </head>
   <body>
     <div id="root"></div>

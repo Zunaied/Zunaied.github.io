@@ -86,10 +86,10 @@ export default function Hero() {
           >
             <img
               src={PROFILE.photo}
-              alt={`${PROFILE.firstName} ${PROFILE.lastName}`}
+              alt={`${PROFILE.firstName} ${PROFILE.lastName}, ${PROFILE.jobTitle}`}
               width="864"
               height="1020"
-              fetchPriority="high"
+              fetchpriority="high"
               decoding="async"
               className="w-full h-full object-cover object-top transition-all duration-700"
             />

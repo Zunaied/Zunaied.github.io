@@ -36,19 +36,27 @@ jobs:
         working-directory: server
 
       # A repo named <user>.github.io is served from /; anything else from /<repo>/.
-      - name: Resolve Pages base path
+      # SITE_URL is the absolute origin that canonical, Open Graph, robots.txt
+      # and sitemap.xml are built from — set the SITE_URL repo variable to
+      # override it when a custom domain is attached.
+      - name: Resolve Pages base path and site URL
         id: base
+        env:
+          SITE_URL_OVERRIDE: ${{ vars.SITE_URL }}
         run: |
           if [[ "${{ github.event.repository.name }}" == *.github.io ]]; then
             echo "path=/" >> "$GITHUB_OUTPUT"
           else
             echo "path=/${{ github.event.repository.name }}/" >> "$GITHUB_OUTPUT"
           fi
+          owner=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          echo "site=${SITE_URL_OVERRIDE:-https://$owner.github.io}" >> "$GITHUB_OUTPUT"
 
       - name: Build
         run: npm run build
         env:
           BASE_PATH: ${{ steps.base.outputs.path }}
+          SITE_URL: ${{ steps.base.outputs.site }}
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

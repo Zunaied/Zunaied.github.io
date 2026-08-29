@@ -101,7 +101,7 @@ export default function Contact() {
         </div>
 
         <p className="mt-24 font-mono text-xs tracking-[0.2em] uppercase opacity-15">
-          {PROFILE.firstName} {PROFILE.lastName} · {PROFILE.location} · {new Date().getFullYear()}
+          {PROFILE.firstName} {PROFILE.lastName} · {PROFILE.location} · {__BUILD_YEAR__}
         </p>
       </div>
     </section>
